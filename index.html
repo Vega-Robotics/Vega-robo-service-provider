@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vega Robotics Pvt. Ltd. | Web, Mobile App &amp; Full-Stack Development</title>
+  <meta name="description" content="Vega Robotics Pvt. Ltd. is a software development company providing website development, mobile applications, full-stack development and custom digital solutions for businesses and startups.">
+  <meta name="theme-color" content="#172554">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Vega Robotics Pvt. Ltd.">
+  <meta property="og:title" content="Vega Robotics Pvt. Ltd. | Web, Mobile App &amp; Full-Stack Development">
+  <meta property="og:description" content="Software development company providing website development, mobile applications, full-stack development and custom digital solutions.">
+  <!-- TODO: add a 1200x630 image at assets/images/og-image.jpg and your live URL in og:url -->
+  <meta property="og:image" content="assets/images/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Favicon (placeholder - replace with your final logo) -->
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+
+  <!-- Fonts (the site falls back to system fonts if offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<!-- ============================================================
+     SVG ICON SPRITE  (used with <svg><use href="#i-name"/></svg>)
+     ============================================================ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6366F1"/>
+      <stop offset="1" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></symbol>
+  <symbol id="i-lifebuoy" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="M4.93 4.93l4.24 4.24M14.83 9.17l4.24-4.24M14.83 14.83l4.24 4.24M9.17 14.83l-4.24 4.24"/></symbol>
+  <symbol id="i-phone-app" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></symbol>
+  <symbol id="i-clipboard" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></symbol>
+  <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+  <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><path d="M23 6l-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M22 6l-10 7L2 6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+  <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+</svg>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ============================================================
+     NAVIGATION
+     ============================================================ -->
+<header class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a href="#home" class="brand" aria-label="Vega Robotics - home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><path d="M16 20l16 28 16-28" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="brand-name">VEGA <span>ROBOTICS</span></span>
+    </a>
+
+    <nav class="nav-links" id="nav-links" aria-label="Primary">
+      <a href="#home" class="nav-link" data-nav>Home</a>
+      <a href="#services" class="nav-link" data-nav>Services</a>
+      <a href="#projects" class="nav-link" data-nav>Projects</a>
+      <a href="#about" class="nav-link" data-nav>About Us</a>
+      <a href="#faq" class="nav-link" data-nav>FAQ</a>
+      <a href="#contact" class="nav-link" data-nav>Contact</a>
+      <a href="#contact" class="btn btn-primary btn-sm nav-cta">Let's Discuss Your Project</a>
+    </nav>
+
+    <button class="hamburger" id="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============================================================
+     1. HERO
+     ============================================================ -->
+<section class="hero" id="home" aria-labelledby="hero-title">
+  <div class="hero-bg" aria-hidden="true">
+    <span class="blob blob-a"></span><span class="blob blob-b"></span><span class="blob blob-c"></span>
+    <span class="grid-overlay"></span>
+  </div>
+
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow reveal"><span class="dot"></span> Software Development Company</p>
+      <h1 id="hero-title" class="reveal" data-delay="1">Turning Your Ideas Into <span class="grad-text">Powerful Digital Solutions.</span></h1>
+      <p class="lead reveal" data-delay="2">Vega Robotics is a software development company helping businesses, startups and entrepreneurs transform their ideas into scalable digital products. From mobile applications and modern websites to complete full-stack solutions, our dedicated team delivers technology built around your business goals.</p>
+      <div class="hero-actions reveal" data-delay="3">
+        <a href="#projects" class="btn btn-primary">Explore Our Projects <svg class="ico"><use href="#i-arrow"/></svg></a>
+        <a href="#contact" class="btn btn-ghost">Start a Project With Us</a>
+      </div>
+      <p class="trust-line reveal" data-delay="4"><svg class="ico"><use href="#i-check"/></svg> One Team. Complete Development. Real-World Solutions.</p>
+    </div>
+
+    <!-- 3D-inspired hero visual -->
+    <div class="hero-visual reveal" data-delay="2" aria-hidden="true">
+      <div class="scene" id="scene">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="ring ring-1"></div>
+
+        <!-- Laptop -->
+        <div class="layer" data-depth="14">
+          <div class="laptop float">
+            <div class="laptop-lid">
+              <div class="editor">
+                <div class="editor-bar"><i></i><i></i><i></i></div>
+                <div class="editor-body">
+                  <p><b class="k">const</b> <b class="f">project</b> = {</p>
+                  <p class="in">team: <b class="s">'Vega'</b>,</p>
+                  <p class="in">stack: [<b class="s">'web'</b>, <b class="s">'app'</b>],</p>
+                  <p class="in">ready: <b class="k">true</b></p>
+                  <p>};</p>
+                  <p><b class="f">launch</b>(project);</p>
+                  <span class="caret"></span>
+                </div>
+              </div>
+            </div>
+            <div class="laptop-base"></div>
+          </div>
+        </div>
+
+        <!-- Phone -->
+        <div class="layer" data-depth="34">
+          <div class="hero-phone float float-2">
+            <div class="ph-screen">
+              <div class="ph-top"></div>
+              <div class="ph-hero-card"></div>
+              <div class="ph-row"><span></span><span></span></div>
+              <div class="sk w80"></div><div class="sk w60"></div>
+              <div class="ph-btn">Get Started</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating chips -->
+        <div class="layer" data-depth="48"><div class="chip chip-1 float float-3">&lt;/&gt;</div></div>
+        <div class="layer" data-depth="40"><div class="chip chip-2 float float-4">{ }</div></div>
+        <div class="layer" data-depth="52"><div class="chip chip-3 float float-2">API</div></div>
+        <div class="layer" data-depth="30"><div class="chip chip-4 float float-5">JS</div></div>
+        <div class="layer" data-depth="44"><div class="chip chip-5 float float-3">Py</div></div>
+
+        <!-- 3D cube -->
+        <div class="layer" data-depth="26">
+          <div class="cube-wrap float float-4">
+            <div class="cube"><i class="f1"></i><i class="f2"></i><i class="f3"></i><i class="f4"></i><i class="f5"></i><i class="f6"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     2. COMPANY INTRODUCTION
+     ============================================================ -->
+<section class="section" id="partner" aria-labelledby="partner-title">
+  <div class="container">
+    <div class="split">
+      <div class="split-copy">
+        <p class="eyebrow reveal"><span class="dot"></span> Why Vega Robotics</p>
+        <h2 id="partner-title" class="reveal" data-delay="1">More Than Developers. <span class="grad-text">Your Technology Partner.</span></h2>
+        <p class="reveal" data-delay="2">At Vega Robotics, we believe successful software is built through collaboration, innovation and a clear understanding of business requirements.</p>
+        <p class="reveal" data-delay="3">We operate as a dedicated development team, bringing together different technical skills to plan, design and develop digital solutions.</p>
+        <p class="reveal" data-delay="4">Whether you are a startup building your first product or an established business looking to improve existing systems, we focus on creating practical, scalable and reliable solutions.</p>
+      </div>
+      <div class="card-grid grid-2">
+        <article class="card feature tilt reveal" data-delay="1">
+          <span class="icon-badge"><svg class="ico"><use href="#i-users"/></svg></span>
+          <h3>Team-Based Development</h3>
+          <ul class="tick-list">
+            <li>A coordinated team working together on your project.</li>
+            <li>Different technical skills under one development process.</li>
+          </ul>
+        </article>
+        <article class="card feature tilt reveal" data-delay="2">
+          <span class="icon-badge"><svg class="ico"><use href="#i-target"/></svg></span>
+          <h3>Business-Focused Solutions</h3>
+          <ul class="tick-list">
+            <li>We understand your requirements before development.</li>
+            <li>Our focus is on solving actual business problems.</li>
+          </ul>
+        </article>
+        <article class="card feature tilt reveal" data-delay="3">
+          <span class="icon-badge"><svg class="ico"><use href="#i-cpu"/></svg></span>
+          <h3>Modern Technology</h3>
+          <ul class="tick-list">
+            <li>Use modern development tools, frameworks and technologies.</li>
+          </ul>
+        </article>
+        <article class="card feature tilt reveal" data-delay="4">
+          <span class="icon-badge"><svg class="ico"><use href="#i-lifebuoy"/></svg></span>
+          <h3>End-to-End Support</h3>
+          <ul class="tick-list">
+            <li>From initial planning and development to deployment and improvements.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     3. SERVICES
+     ============================================================ -->
+<section class="section section-tint" id="services" aria-labelledby="services-title">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="eyebrow"><span class="dot"></span> What We Do</p>
+      <h2 id="services-title">Complete Digital <span class="grad-text">Development Services</span></h2>
+      <p class="sub">Everything you need to build, launch and grow your digital product.</p>
+    </header>
+
+    <div class="card-grid grid-3 services-grid">
+
+      <!-- Service 1 -->
+      <article class="card service tilt reveal" data-delay="1">
+        <div class="svc-visual" aria-hidden="true">
+          <svg viewBox="0 0 120 70"><rect x="14" y="8" width="26" height="54" rx="5" class="st"/><rect x="48" y="14" width="26" height="48" rx="5" class="st st2"/><rect x="82" y="20" width="26" height="42" rx="5" class="st"/><path d="M22 20h10M56 26h10M90 32h10" class="st"/></svg>
+        </div>
+        <span class="icon-badge"><svg class="ico"><use href="#i-phone-app"/></svg></span>
+        <h3>Mobile App Development</h3>
+        <p>We develop modern, user-friendly mobile applications designed to provide seamless experiences across Android and other supported platforms.</p>
+        <p>From customer-facing applications to business management solutions, we focus on performance, usability and functionality.</p>
+        <button class="learn-more" type="button" aria-expanded="false">Learn More <svg class="ico"><use href="#i-plus"/></svg></button>
+        <div class="svc-more"><ul class="pill-list">
+          <li>Android App Development</li><li>Cross-Platform Applications</li><li>UI/UX Implementation</li><li>API Integration</li><li>Authentication Systems</li><li>Database Integration</li><li>Push Notifications</li><li>App Deployment</li>
+        </ul></div>
+      </article>
+
+      <!-- Service 2 -->
+      <article class="card service tilt reveal" data-delay="2">
+        <div class="svc-visual" aria-hidden="true">
+          <svg viewBox="0 0 120 70"><rect x="10" y="8" width="100" height="54" rx="7" class="st"/><path d="M10 22h100" class="st"/><circle cx="20" cy="15" r="2" class="st2f"/><circle cx="27" cy="15" r="2" class="st2f"/><rect x="20" y="30" width="44" height="6" rx="3" class="st st2"/><rect x="20" y="42" width="30" height="5" rx="2.5" class="st"/><rect x="72" y="30" width="28" height="22" rx="5" class="st"/></svg>
+        </div>
+        <span class="icon-badge"><svg class="ico"><use href="#i-globe"/></svg></span>
+        <h3>Website Development</h3>
+        <p>Your website is your digital identity. We create professional, responsive and visually appealing websites that help businesses establish their online presence and connect with customers.</p>
+        <button class="learn-more" type="button" aria-expanded="false">Learn More <svg class="ico"><use href="#i-plus"/></svg></button>
+        <div class="svc-more"><ul class="pill-list">
+          <li>Business Websites</li><li>Corporate Websites</li><li>Portfolio Websites</li><li>Landing Pages</li><li>E-commerce Websites</li><li>Website Redesign</li><li>Performance Optimization</li><li>Responsive Design</li>
+        </ul></div>
+      </article>
+
+      <!-- Service 3 -->
+      <article class="card service tilt reveal" data-delay="3">
+        <div class="svc-visual" aria-hidden="true">
+          <svg viewBox="0 0 120 70"><path d="M60 8l44 15-44 15-44-15z" class="st st2"/><path d="M16 36l44 15 44-15" class="st"/><path d="M16 48l44 15 44-15" class="st"/></svg>
+        </div>
+        <span class="icon-badge"><svg class="ico"><use href="#i-layers"/></svg></span>
+        <h3>Full-Stack Development</h3>
+        <p>We build complete web applications by combining attractive frontend interfaces with powerful backend systems and database architecture.</p>
+        <button class="learn-more" type="button" aria-expanded="false">Learn More <svg class="ico"><use href="#i-plus"/></svg></button>
+        <div class="svc-more"><ul class="pill-list">
+          <li>Frontend Development</li><li>Backend Development</li><li>REST API Development</li><li>Database Design</li><li>Authentication and Authorization</li><li>Admin Dashboards</li><li>Third-Party Integrations</li><li>Deployment</li>
+        </ul></div>
+      </article>
+
+      <!-- Service 4 -->
+      <article class="card service tilt reveal" data-delay="1">
+        <div class="svc-visual" aria-hidden="true">
+          <svg viewBox="0 0 120 70"><circle cx="60" cy="35" r="9" class="st st2"/><circle cx="20" cy="16" r="6" class="st"/><circle cx="100" cy="16" r="6" class="st"/><circle cx="20" cy="56" r="6" class="st"/><circle cx="100" cy="56" r="6" class="st"/><path d="M25 20l27 12M95 20L68 32M25 52l27-13M95 52L68 39" class="st"/></svg>
+        </div>
+        <span class="icon-badge"><svg class="ico"><use href="#i-sliders"/></svg></span>
+        <h3>Custom Software Development</h3>
+        <p>Every business has different requirements. We develop customized software solutions designed around your operational needs and business workflows.</p>
+        <button class="learn-more" type="button" aria-expanded="false">Learn More <svg class="ico"><use href="#i-plus"/></svg></button>
+        <div class="svc-more"><ul class="pill-list">
+          <li>Business Management Systems</li><li>Inventory Management</li><li>Booking Platforms</li><li>Management Dashboards</li><li>Workflow Automation</li><li>Custom Web Applications</li>
+        </ul></div>
+      </article>
+
+      <!-- Service 5 -->
+      <article class="card service tilt reveal" data-delay="2">
+        <div class="svc-visual" aria-hidden="true">
+          <svg viewBox="0 0 120 70"><rect x="12" y="8" width="96" height="54" rx="6" class="st" stroke-dasharray="4 4"/><rect x="22" y="18" width="34" height="14" rx="4" class="st st2"/><rect x="62" y="18" width="36" height="6" rx="3" class="st"/><rect x="62" y="28" width="24" height="4" rx="2" class="st"/><rect x="22" y="40" width="76" height="14" rx="4" class="st"/></svg>
+        </div>
+        <span class="icon-badge"><svg class="ico"><use href="#i-pen"/></svg></span>
+        <h3>UI/UX Design</h3>
+        <p>We create intuitive and attractive interfaces that make digital products easier to use and visually engaging.</p>
+        <button class="learn-more" type="button" aria-expanded="false">Learn More <svg class="ico"><use href="#i-plus"/></svg></button>
+        <div class="svc-more"><ul class="pill-list">
+          <li>Website UI/UX</li><li>Mobile App UI/UX</li><li>Wireframing</li><li>Prototyping</li><li>Responsive Interfaces</li><li>User Experience Improvements</li>
+        </ul></div>
+      </article>
+
+      <!-- Service 6 -->
+      <article class="card service tilt reveal" data-delay="3">
+        <div class="svc-visual" aria-hidden="true">
+          <svg viewBox="0 0 120 70"><circle cx="20" cy="20" r="5" class="st"/><circle cx="20" cy="50" r="5" class="st"/><circle cx="60" cy="14" r="5" class="st st2"/><circle cx="60" cy="35" r="5" class="st st2"/><circle cx="60" cy="56" r="5" class="st st2"/><circle cx="100" cy="35" r="6" class="st"/><path d="M25 20l30-6M25 20l30 15M25 50l30-15M25 50l30 6M65 14l30 21M65 35h29M65 56L95 38" class="st"/></svg>
+        </div>
+        <span class="icon-badge"><svg class="ico"><use href="#i-sparkles"/></svg></span>
+        <h3>AI-Powered Application Development</h3>
+        <p>We explore and integrate AI-powered capabilities into software applications to create smarter and more interactive digital experiences.</p>
+        <button class="learn-more" type="button" aria-expanded="false">Learn More <svg class="ico"><use href="#i-plus"/></svg></button>
+        <div class="svc-more"><ul class="pill-list">
+          <li>AI Integration</li><li>Intelligent Applications</li><li>AI-Based Recommendations</li><li>Computer Vision Applications</li><li>AI Chatbot Integration</li><li>AI-Powered Automation</li>
+        </ul></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     4. FEATURED PROJECTS
+     ============================================================ -->
+<section class="section" id="projects" aria-labelledby="projects-title">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="eyebrow"><span class="dot"></span> Our Work</p>
+      <h2 id="projects-title">Built With Purpose. <span class="grad-text">Designed For Impact.</span></h2>
+      <p class="sub">Explore some of the digital products and applications developed by our team.</p>
+    </header>
+
+    <div class="projects">
+
+      <!-- ======== PROJECT 1: MESSCLUB ======== -->
+      <article class="project reveal" id="project-messclub" data-project>
+        <div class="project-visual pv-indigo">
+          <span class="badge badge-live"><i></i> LIVE PROJECT</span>
+          <div class="phones" role="img" aria-label="MessClub mobile app mockup showing home, hotel listing and subscription screens">
+            <div class="phone p-left"><div class="ph-screen">
+              <div class="ph-title">Hotels</div>
+              <div class="ph-list"><div><span class="th"></span><span class="ln"><i></i><i></i></span></div><div><span class="th"></span><span class="ln"><i></i><i></i></span></div><div><span class="th"></span><span class="ln"><i></i><i></i></span></div></div>
+            </div></div>
+            <div class="phone p-main"><div class="ph-screen">
+              <div class="ph-top"><span class="av"></span><span class="ln"><i></i><i></i></span></div>
+              <div class="ph-search">Find nearby mess</div>
+              <div class="ph-hero-card"><small>Today's Meal</small></div>
+              <div class="ph-row"><span></span><span></span></div>
+              <div class="ph-tabbar"><i></i><i></i><i></i><i></i></div>
+            </div></div>
+            <div class="phone p-right"><div class="ph-screen">
+              <div class="ph-title">Subscription</div>
+              <div class="ph-plan"><b></b><i></i><em>Subscribe</em></div>
+              <div class="ph-plan alt"><b></b><i></i><em>Subscribe</em></div>
+            </div></div>
+          </div>
+        </div>
+
+        <div class="project-body">
+          <p class="project-cat">Multi-Hotel Meal Subscription &amp; Food Management Platform</p>
+          <h3>MessClub</h3>
+          <p class="project-status"><span class="status-dot"></span> Live Platform</p>
+          <p>MessClub is a multi-hotel meal subscription platform designed to simplify everyday meal planning for students, working professionals and people living away from home.</p>
+          <ul class="mini-features">
+            <li>Multiple hotel discovery</li><li>Location-based mess discovery</li><li>Digital meal subscriptions</li><li>Meal reservation system</li>
+          </ul>
+          <ul class="tech-chips" aria-label="Technologies used">
+            <li>React Native / Expo</li><li>Node.js</li><li>Express.js</li><li>MongoDB Atlas</li><li>Cloudinary</li><li>Firebase Cloud Messaging</li>
+          </ul>
+          <button class="btn btn-primary btn-sm" type="button" data-open-project>View Project Details <svg class="ico"><use href="#i-arrow"/></svg></button>
+        </div>
+
+        <!-- Full details used by the popup (edit content here) -->
+        <div class="project-detail" hidden>
+          <span class="badge badge-live"><i></i> LIVE PROJECT</span>
+          <h3>MessClub</h3>
+          <p class="project-cat">Multi-Hotel Meal Subscription &amp; Food Management Platform</p>
+          <p class="project-status"><span class="status-dot"></span> Status: Live Platform</p>
+          <p>MessClub is a multi-hotel meal subscription platform designed to simplify everyday meal planning for students, working professionals and people living away from home.</p>
+          <p>The platform connects customers with multiple mess providers, allowing users to discover nearby food providers, explore available meal plans, subscribe to suitable options and reserve meals through a single application.</p>
+          <p>Instead of managing multiple mess subscriptions separately, MessClub provides a centralized digital experience where customers can explore participating hotels and manage their meal subscriptions conveniently.</p>
+          <p>The platform also provides digital tools for hotel owners to manage their meal-related operations and customer interactions.</p>
+          <h4>Key Features</h4>
+          <ul class="tick-list cols">
+            <li>Multiple hotel discovery</li><li>Location-based mess discovery</li><li>Digital meal subscriptions</li><li>Meal reservation system</li><li>Daily meal management</li><li>Token-based subscription functionality</li><li>Hotel management features</li><li>Customer account management</li><li>Push notifications</li><li>Backend-powered application architecture</li>
+          </ul>
+          <h4>Technology Stack</h4>
+          <ul class="tech-chips"><li>React Native / Expo</li><li>Node.js</li><li>Express.js</li><li>MongoDB Atlas</li><li>Cloudinary</li><li>Firebase Cloud Messaging</li></ul>
+          <blockquote>MessClub demonstrates our ability to develop a complete multi-vendor digital platform involving customer applications, backend infrastructure, database management and business-oriented functionality.</blockquote>
+        </div>
+      </article>
+
+      <!-- ======== PROJECT 2: SHETTY'S CANTEEN ======== -->
+      <article class="project reverse reveal" id="project-shettys-canteen" data-project>
+        <div class="project-visual pv-sky">
+          <span class="badge badge-app">APPLICATION PROJECT</span>
+          <div class="phones" role="img" aria-label="Shetty's Canteen mobile app mockup showing home, meal subscription and token screens">
+            <div class="phone p-left"><div class="ph-screen">
+              <div class="ph-title">Meal Plan</div>
+              <div class="ph-plan"><b></b><i></i><em>Subscribe</em></div>
+              <div class="ph-plan alt"><b></b><i></i><em>Subscribe</em></div>
+            </div></div>
+            <div class="phone p-main"><div class="ph-screen">
+              <div class="ph-top"><span class="av"></span><span class="ln"><i></i><i></i></span></div>
+              <div class="ph-hero-card alt"><small>Canteen Menu</small></div>
+              <div class="ph-row"><span></span><span></span></div>
+              <div class="sk w80"></div><div class="sk w60"></div>
+              <div class="ph-tabbar"><i></i><i></i><i></i><i></i></div>
+            </div></div>
+            <div class="phone p-right"><div class="ph-screen">
+              <div class="ph-title">Token Details</div>
+              <div class="ph-token"><span>Meal Token</span></div>
+              <div class="sk w80"></div><div class="sk w60"></div>
+            </div></div>
+          </div>
+        </div>
+
+        <div class="project-body">
+          <p class="project-cat">Digital Canteen Management &amp; Meal Token Application</p>
+          <h3>Shetty's Canteen</h3>
+          <p class="project-status"><span class="status-dot dev"></span> Developed Application</p>
+          <p>Shetty's Canteen is a dedicated digital canteen application designed to simplify the way customers manage meal subscriptions and access canteen services.</p>
+          <ul class="mini-features">
+            <li>Customer registration and login</li><li>Meal subscription management</li><li>Digital token management</li><li>Subscription tracking</li>
+          </ul>
+          <ul class="tech-chips" aria-label="Technologies used">
+            <li>React Native / Expo</li><li>Node.js</li><li>Express.js</li><li>PostgreSQL / Supabase</li><li>Firebase / Expo Notifications</li>
+          </ul>
+          <button class="btn btn-primary btn-sm" type="button" data-open-project>View Project Details <svg class="ico"><use href="#i-arrow"/></svg></button>
+        </div>
+
+        <div class="project-detail" hidden>
+          <span class="badge badge-app">APPLICATION PROJECT</span>
+          <h3>Shetty's Canteen</h3>
+          <p class="project-cat">Digital Canteen Management &amp; Meal Token Application</p>
+          <p class="project-status"><span class="status-dot dev"></span> Status: Developed Application</p>
+          <p>Shetty's Canteen is a dedicated digital canteen application designed to simplify the way customers manage meal subscriptions and access canteen services.</p>
+          <p>The application focuses on creating a convenient experience for customers while helping the canteen manage meal-related operations digitally.</p>
+          <p>Instead of relying entirely on manual processes, the application introduces a structured digital approach to subscriptions, meal tokens and customer account management.</p>
+          <p>The solution is designed around a single canteen's operational requirements, providing a focused and simplified experience.</p>
+          <h4>Key Features</h4>
+          <ul class="tick-list cols">
+            <li>Customer registration and login</li><li>Meal subscription management</li><li>Digital token management</li><li>Meal-related information</li><li>Customer profile management</li><li>Subscription tracking</li><li>Push notification support</li><li>Backend-connected application</li>
+          </ul>
+          <h4>Technology Stack</h4>
+          <ul class="tech-chips"><li>React Native / Expo</li><li>Node.js</li><li>Express.js</li><li>PostgreSQL / Supabase</li><li>Firebase / Expo Notifications</li></ul>
+          <blockquote>This project demonstrates our ability to develop customized mobile applications for individual businesses, with dedicated backend architecture and business-specific functionality.</blockquote>
+        </div>
+      </article>
+
+      <!-- ======== PROJECT 3: AI REAL-TIME GYM TRAINER ======== -->
+      <article class="project reveal" id="project-ai-gym-trainer" data-project>
+        <div class="project-visual pv-violet">
+          <span class="badge badge-ai">AI/ML PROJECT</span>
+          <div class="browser" role="img" aria-label="AI Real-Time Gym Trainer interface mockup with pose tracking and AI coaching panel">
+            <div class="browser-bar"><i></i><i></i><i></i><span>AI Gym Trainer</span></div>
+            <div class="browser-body">
+              <div class="cam">
+                <svg viewBox="0 0 120 140" class="pose" aria-hidden="true">
+                  <g class="bones"><path d="M60 28v34M60 40L38 52 30 76M60 40l22 12 8 24M60 62L46 96l-4 32M60 62l14 34 4 32"/></g>
+                  <g class="joints"><circle cx="60" cy="18" r="9"/><circle cx="60" cy="40" r="3.5"/><circle cx="38" cy="52" r="3.5"/><circle cx="30" cy="76" r="3.5"/><circle cx="82" cy="52" r="3.5"/><circle cx="90" cy="76" r="3.5"/><circle cx="60" cy="62" r="3.5"/><circle cx="46" cy="96" r="3.5"/><circle cx="42" cy="128" r="3.5"/><circle cx="74" cy="96" r="3.5"/><circle cx="78" cy="128" r="3.5"/></g>
+                </svg>
+                <span class="cam-tag"><i></i> Live Camera</span>
+              </div>
+              <div class="side">
+                <div class="side-card"><small>Exercise</small><b></b></div>
+                <div class="side-card"><small>Repetitions</small><b class="short"></b></div>
+                <div class="side-card coach"><small>AI Coach</small><i></i><i class="s"></i></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-body">
+          <p class="project-cat">Artificial Intelligence / Computer Vision / Fitness Technology</p>
+          <h3>AI Real-Time Gym Trainer</h3>
+          <p class="project-status"><span class="status-dot ai"></span> AI/ML Development Project</p>
+          <p>AI Real-Time Gym Trainer is an intelligent fitness assistance application designed to make workout sessions more interactive through computer vision and real-time body movement analysis.</p>
+          <ul class="mini-features">
+            <li>Real-time camera-based tracking</li><li>Human pose estimation</li><li>Repetition counting</li><li>AI-powered coaching assistance</li>
+          </ul>
+          <ul class="tech-chips" aria-label="Technologies used">
+            <li>Python</li><li>Streamlit</li><li>MediaPipe</li><li>Streamlit WebRTC</li><li>Groq API</li><li>gTTS</li>
+          </ul>
+          <button class="btn btn-primary btn-sm" type="button" data-open-project>View Project Details <svg class="ico"><use href="#i-arrow"/></svg></button>
+        </div>
+
+        <div class="project-detail" hidden>
+          <span class="badge badge-ai">AI/ML PROJECT</span>
+          <h3>AI Real-Time Gym Trainer</h3>
+          <p class="project-cat">Artificial Intelligence / Computer Vision / Fitness Technology</p>
+          <p class="project-status"><span class="status-dot ai"></span> Status: AI/ML Development Project</p>
+          <p>AI Real-Time Gym Trainer is an intelligent fitness assistance application designed to make workout sessions more interactive through computer vision and real-time body movement analysis.</p>
+          <p>The application uses pose estimation technology to identify body landmarks and analyze exercise movements through a camera feed.</p>
+          <p>By processing movement information, the system can assist users in monitoring workout repetitions and maintaining better exercise awareness.</p>
+          <p>The project also explores AI-powered coaching capabilities to provide contextual workout guidance and a more interactive fitness experience.</p>
+          <h4>Key Features</h4>
+          <ul class="tick-list cols">
+            <li>Real-time camera-based tracking</li><li>Human pose estimation</li><li>Body landmark detection</li><li>Exercise movement analysis</li><li>Repetition counting</li><li>Workout monitoring</li><li>AI-powered coaching assistance</li><li>Text-to-speech feedback</li>
+          </ul>
+          <h4>Technology Stack</h4>
+          <ul class="tech-chips"><li>Python</li><li>Streamlit</li><li>MediaPipe</li><li>Streamlit WebRTC</li><li>Groq API</li><li>gTTS</li></ul>
+          <blockquote>This project showcases our team's exploration of artificial intelligence, computer vision and interactive application development.</blockquote>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     5. DEVELOPMENT PROCESS
+     ============================================================ -->
+<section class="section section-tint" id="process" aria-labelledby="process-title">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="eyebrow"><span class="dot"></span> Our Process</p>
+      <h2 id="process-title">From Idea to Launch. <span class="grad-text">We Build It Together.</span></h2>
+    </header>
+
+    <ol class="timeline" id="timeline">
+      <li class="step reveal" data-delay="1">
+        <span class="step-node"><svg class="ico"><use href="#i-search"/></svg></span>
+        <span class="step-num">Step 1</span>
+        <h3>Discovery &amp; Requirements</h3>
+        <p>We understand your business idea, goals, target audience and technical requirements.</p>
+      </li>
+      <li class="step reveal" data-delay="2">
+        <span class="step-node"><svg class="ico"><use href="#i-pen"/></svg></span>
+        <span class="step-num">Step 2</span>
+        <h3>Planning &amp; Design</h3>
+        <p>We prepare the project structure, user flow, wireframes and interface design.</p>
+      </li>
+      <li class="step reveal" data-delay="3">
+        <span class="step-node"><svg class="ico"><use href="#i-code"/></svg></span>
+        <span class="step-num">Step 3</span>
+        <h3>Development</h3>
+        <p>Our team works on frontend, backend, database and required integrations.</p>
+      </li>
+      <li class="step reveal" data-delay="4">
+        <span class="step-node"><svg class="ico"><use href="#i-rocket"/></svg></span>
+        <span class="step-num">Step 4</span>
+        <h3>Testing &amp; Deployment</h3>
+        <p>We test the application, identify issues and prepare the product for deployment.</p>
+      </li>
+      <li class="step reveal" data-delay="5">
+        <span class="step-node"><svg class="ico"><use href="#i-wrench"/></svg></span>
+        <span class="step-num">Step 5</span>
+        <h3>Support &amp; Improvements</h3>
+        <p>We help with maintenance, updates and future improvements according to project requirements.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================================================
+     6. ABOUT US / TEAM
+     ============================================================ -->
+<section class="section" id="about" aria-labelledby="about-title">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="eyebrow"><span class="dot"></span> About Us</p>
+      <h2 id="about-title">Meet The Team <span class="grad-text">Behind Vega Robotics.</span></h2>
+      <p class="sub" data-editable>Vega Robotics Pvt. Ltd. is driven by a team of technology enthusiasts focused on building practical digital solutions for businesses.</p>
+      <p class="sub" data-editable>We bring together different skills, ideas and perspectives to develop software products that address real-world requirements.</p>
+      <p class="sub" data-editable>Our approach is collaborative. Every project is an opportunity to understand a challenge, create a solution and deliver meaningful results.</p>
+    </header>
+
+    <!-- TEAM: replace the [PLACEHOLDER] text and add photos at assets/images/team/member-N.jpg -->
+    <div class="team-grid">
+      <article class="card team-card tilt reveal" data-delay="1">
+        <div class="avatar">
+          <img src="assets/images/team/member-1.jpg" alt="Photo of team member 1" width="240" height="240" loading="lazy" onerror="this.remove()">
+          <svg class="ico avatar-fallback" aria-hidden="true"><use href="#i-users"/></svg>
+        </div>
+        <h3 class="placeholder" contenteditable="false">[TEAM MEMBER NAME]</h3>
+        <p class="role placeholder">[DIRECTOR / TECHNICAL ROLE]</p>
+        <p data-editable>Responsible for technical planning, software architecture and development activities, ensuring that projects are designed around performance, scalability and business requirements.</p>
+      </article>
+
+      <article class="card team-card tilt reveal" data-delay="2">
+        <div class="avatar">
+          <img src="assets/images/team/member-2.jpg" alt="Photo of team member 2" width="240" height="240" loading="lazy" onerror="this.remove()">
+          <svg class="ico avatar-fallback" aria-hidden="true"><use href="#i-users"/></svg>
+        </div>
+        <h3 class="placeholder">[TEAM MEMBER NAME]</h3>
+        <p class="role placeholder">[DIRECTOR / OPERATIONS ROLE]</p>
+        <p data-editable>Focused on operational planning, coordination and business execution, helping maintain an organized development process and effective project delivery.</p>
+      </article>
+
+      <article class="card team-card tilt reveal" data-delay="3">
+        <div class="avatar">
+          <img src="assets/images/team/member-3.jpg" alt="Photo of team member 3" width="240" height="240" loading="lazy" onerror="this.remove()">
+          <svg class="ico avatar-fallback" aria-hidden="true"><use href="#i-users"/></svg>
+        </div>
+        <h3 class="placeholder">[TEAM MEMBER NAME]</h3>
+        <p class="role placeholder">[SOFTWARE DEVELOPMENT / DESIGN ROLE]</p>
+        <p data-editable>Contributes to application development, digital product design and technology implementation, helping transform ideas into functional software solutions.</p>
+      </article>
+    </div>
+
+    <div class="approach reveal">
+      <h3>Our Approach</h3>
+      <ul class="approach-list">
+        <li><svg class="ico"><use href="#i-users"/></svg> Collaboration over individual execution.</li>
+        <li><svg class="ico"><use href="#i-shield"/></svg> Quality-focused development.</li>
+        <li><svg class="ico"><use href="#i-message"/></svg> Transparent communication.</li>
+        <li><svg class="ico"><use href="#i-trend"/></svg> Continuous learning and innovation.</li>
+        <li><svg class="ico"><use href="#i-target"/></svg> Long-term client relationships.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     7. TECHNOLOGY STACK
+     ============================================================ -->
+<section class="section section-tint" id="technologies" aria-labelledby="tech-title">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="eyebrow"><span class="dot"></span> Tech Stack</p>
+      <h2 id="tech-title">Technologies <span class="grad-text">We Work With.</span></h2>
+    </header>
+
+    <div class="tech-grid">
+      <div class="tech-group card reveal" data-delay="1">
+        <h3>Frontend</h3>
+        <ul class="tech-badges">
+          <li><span class="tico" style="--c:#E34F26">H</span>HTML</li>
+          <li><span class="tico" style="--c:#1572B6">C</span>CSS</li>
+          <li><span class="tico" style="--c:#CA8A04">JS</span>JavaScript</li>
+          <li><span class="tico" style="--c:#0891B2">R</span>React</li>
+          <li><span class="tico" style="--c:#6366F1">RN</span>React Native</li>
+          <li><span class="tico" style="--c:#172554">Ex</span>Expo</li>
+        </ul>
+      </div>
+      <div class="tech-group card reveal" data-delay="2">
+        <h3>Backend</h3>
+        <ul class="tech-badges">
+          <li><span class="tico" style="--c:#16A34A">N</span>Node.js</li>
+          <li><span class="tico" style="--c:#334155">Ex</span>Express.js</li>
+          <li><span class="tico" style="--c:#6366F1">API</span>REST APIs</li>
+        </ul>
+      </div>
+      <div class="tech-group card reveal" data-delay="3">
+        <h3>Database</h3>
+        <ul class="tech-badges">
+          <li><span class="tico" style="--c:#15803D">M</span>MongoDB</li>
+          <li><span class="tico" style="--c:#2563EB">Pg</span>PostgreSQL</li>
+          <li><span class="tico" style="--c:#EA580C">Fb</span>Firebase</li>
+        </ul>
+      </div>
+      <div class="tech-group card reveal" data-delay="1">
+        <h3>AI / ML</h3>
+        <ul class="tech-badges">
+          <li><span class="tico" style="--c:#2563EB">Py</span>Python</li>
+          <li><span class="tico" style="--c:#0EA5E9">Mp</span>MediaPipe</li>
+          <li><span class="tico" style="--c:#DC2626">St</span>Streamlit</li>
+          <li><span class="tico" style="--c:#7C3AED">AI</span>AI API Integrations</li>
+        </ul>
+      </div>
+      <div class="tech-group card reveal wide" data-delay="2">
+        <h3>Tools &amp; Platforms</h3>
+        <ul class="tech-badges">
+          <li><span class="tico" style="--c:#F05032">Gt</span>Git</li>
+          <li><span class="tico" style="--c:#1E293B">Gh</span>GitHub</li>
+          <li><span class="tico" style="--c:#3448C5">Cl</span>Cloudinary</li>
+          <li><span class="tico" style="--c:#46E3B7;color:#0f172a">Rn</span>Render</li>
+          <li><span class="tico" style="--c:#EA580C">Fb</span>Firebase</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     8. WHY CHOOSE
+     ============================================================ -->
+<section class="section" id="why-choose" aria-labelledby="why-title">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="eyebrow"><span class="dot"></span> Why Us</p>
+      <h2 id="why-title">Why Businesses <span class="grad-text">Choose Vega Robotics.</span></h2>
+    </header>
+
+    <div class="card-grid grid-3">
+      <article class="card why tilt reveal" data-delay="1"><span class="icon-badge"><svg class="ico"><use href="#i-users"/></svg></span><h3>Dedicated Development Team</h3><p>Work with a coordinated team instead of depending on a single developer.</p></article>
+      <article class="card why tilt reveal" data-delay="2"><span class="icon-badge"><svg class="ico"><use href="#i-clipboard"/></svg></span><h3>Complete Project Ownership</h3><p>We approach projects from initial requirements through development and deployment.</p></article>
+      <article class="card why tilt reveal" data-delay="3"><span class="icon-badge"><svg class="ico"><use href="#i-sliders"/></svg></span><h3>Customized Solutions</h3><p>Every business has different requirements. We build solutions accordingly.</p></article>
+      <article class="card why tilt reveal" data-delay="1"><span class="icon-badge"><svg class="ico"><use href="#i-code"/></svg></span><h3>Modern Development Practices</h3><p>We use appropriate technologies and structured development workflows.</p></article>
+      <article class="card why tilt reveal" data-delay="2"><span class="icon-badge"><svg class="ico"><use href="#i-message"/></svg></span><h3>Transparent Communication</h3><p>We value clear discussions, progress updates and collaborative decision-making.</p></article>
+      <article class="card why tilt reveal" data-delay="3"><span class="icon-badge"><svg class="ico"><use href="#i-trend"/></svg></span><h3>Scalable Architecture</h3><p>We aim to build applications that can evolve with changing business requirements.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     9. FAQ
+     ============================================================ -->
+<section class="section section-tint" id="faq" aria-labelledby="faq-title">
+  <div class="container narrow">
+    <header class="section-head reveal">
+      <p class="eyebrow"><span class="dot"></span> FAQ</p>
+      <h2 id="faq-title">Frequently Asked <span class="grad-text">Questions</span></h2>
+    </header>
+
+    <div class="faq-list" id="faq-list">
+      <div class="faq-item reveal">
+        <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a1" id="faq-q1">What services does Vega Robotics provide?<svg class="ico"><use href="#i-plus"/></svg></button></h3>
+        <div class="faq-a" id="faq-a1" role="region" aria-labelledby="faq-q1"><div><p>We provide mobile application development, website development, full-stack development, custom software solutions, UI/UX design and AI-powered application development.</p></div></div>
+      </div>
+      <div class="faq-item reveal">
+        <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a2" id="faq-q2">Do you work with international clients?<svg class="ico"><use href="#i-plus"/></svg></button></h3>
+        <div class="faq-a" id="faq-a2" role="region" aria-labelledby="faq-q2"><div><p>Yes. We are open to working with clients from India and international markets, including businesses and startups in the USA.</p></div></div>
+      </div>
+      <div class="faq-item reveal">
+        <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a3" id="faq-q3">Are you an individual freelancer or a company?<svg class="ico"><use href="#i-plus"/></svg></button></h3>
+        <div class="faq-a" id="faq-a3" role="region" aria-labelledby="faq-q3"><div><p>Vega Robotics Pvt. Ltd. operates as a company with a dedicated team working collaboratively on software development projects.</p></div></div>
+      </div>
+      <div class="faq-item reveal">
+        <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a4" id="faq-q4">Can you develop a complete application from scratch?<svg class="ico"><use href="#i-plus"/></svg></button></h3>
+        <div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4"><div><p>Yes. We can work on the complete development lifecycle, including requirement analysis, design, frontend, backend, database integration, testing and deployment.</p></div></div>
+      </div>
+      <div class="faq-item reveal">
+        <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a5" id="faq-q5">Can you work on existing websites or applications?<svg class="ico"><use href="#i-plus"/></svg></button></h3>
+        <div class="faq-a" id="faq-a5" role="region" aria-labelledby="faq-q5"><div><p>Yes. We can help with existing product improvements, bug fixes, feature additions, redesigns and development enhancements.</p></div></div>
+      </div>
+      <div class="faq-item reveal">
+        <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a6" id="faq-q6">How do you decide project pricing?<svg class="ico"><use href="#i-plus"/></svg></button></h3>
+        <div class="faq-a" id="faq-a6" role="region" aria-labelledby="faq-q6"><div><p>Project pricing depends on the scope, complexity, required features, technology and estimated development effort. We discuss the requirements before providing a quotation.</p></div></div>
+      </div>
+      <div class="faq-item reveal">
+        <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a7" id="faq-q7">How can I start a project with Vega Robotics?<svg class="ico"><use href="#i-plus"/></svg></button></h3>
+        <div class="faq-a" id="faq-a7" role="region" aria-labelledby="faq-q7"><div><p>You can contact us through our website contact form or email. Share your project idea and requirements, and our team will get in touch to discuss the next steps.</p></div></div>
+      </div>
+      <div class="faq-item reveal">
+        <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a8" id="faq-q8">Do you provide ongoing maintenance?<svg class="ico"><use href="#i-plus"/></svg></button></h3>
+        <div class="faq-a" id="faq-a8" role="region" aria-labelledby="faq-q8"><div><p>Maintenance and support can be discussed according to the project's requirements and agreed service scope.</p></div></div>
+      </div>
+      <div class="faq-item reveal">
+        <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a9" id="faq-q9">Can you develop both websites and mobile applications?<svg class="ico"><use href="#i-plus"/></svg></button></h3>
+        <div class="faq-a" id="faq-a9" role="region" aria-labelledby="faq-q9"><div><p>Yes. We work on web applications, business websites and mobile applications, including the backend systems required to support them.</p></div></div>
+      </div>
+      <div class="faq-item reveal">
+        <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a10" id="faq-q10">How long does a project take?<svg class="ico"><use href="#i-plus"/></svg></button></h3>
+        <div class="faq-a" id="faq-a10" role="region" aria-labelledby="faq-q10"><div><p>Project timelines depend on the features, complexity and overall scope. We establish an estimated timeline after understanding the requirements.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     10. CONTACT
+     ============================================================ -->
+<section class="section" id="contact" aria-labelledby="contact-title">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="eyebrow"><span class="dot"></span> Contact</p>
+      <h2 id="contact-title">Have an Idea? <span class="grad-text">Let's Build Something Great.</span></h2>
+      <p class="sub">Whether you are launching a startup, improving an existing business or planning a completely new digital product, our team is ready to discuss your requirements.</p>
+    </header>
+
+    <div class="contact-grid">
+      <!--
+        BACKEND HOOK: set data-endpoint to your form service URL (Formspree, Web3Forms,
+        your own API, etc.). While it is empty, the form only validates and clearly
+        tells the visitor that nothing was sent.
+      -->
+      <form class="card contact-form reveal" id="contact-form" data-endpoint="" novalidate>
+        <div class="field">
+          <label for="f-name">Full Name <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="f-name" name="name" autocomplete="name" required placeholder="Your full name">
+          <p class="err" id="err-name" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="f-email">Business Email <span class="req" aria-hidden="true">*</span></label>
+          <input type="email" id="f-email" name="email" autocomplete="email" required placeholder="you@company.com">
+          <p class="err" id="err-email" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="f-company">Company Name <span class="opt">(Optional)</span></label>
+          <input type="text" id="f-company" name="company" autocomplete="organization" placeholder="Your company">
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="f-service">Service Required <span class="req" aria-hidden="true">*</span></label>
+            <select id="f-service" name="service" required>
+              <option value="">Select a service</option>
+              <option>Website Development</option>
+              <option>Mobile App Development</option>
+              <option>Full-Stack Development</option>
+              <option>Custom Software Development</option>
+              <option>UI/UX Design</option>
+              <option>AI/ML Development</option>
+              <option>Other</option>
+            </select>
+            <p class="err" id="err-service" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="f-budget">Project Budget <span class="opt">(Optional)</span></label>
+            <input type="text" id="f-budget" name="budget" placeholder="e.g. your estimated range">
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-message">Project Description <span class="req" aria-hidden="true">*</span></label>
+          <textarea id="f-message" name="message" rows="5" required placeholder="Tell us about your idea, goals and requirements..."></textarea>
+          <p class="err" id="err-message" role="alert"></p>
+        </div>
+        <!-- Honeypot field to reduce spam bots (hidden from humans) -->
+        <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+        <button type="submit" class="btn btn-primary btn-block">Send Project Inquiry <svg class="ico"><use href="#i-arrow"/></svg></button>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <aside class="contact-info reveal" data-delay="2" aria-label="Contact information">
+        <div class="card info-card">
+          <ul class="info-list">
+            <li><span class="icon-badge sm"><svg class="ico"><use href="#i-building"/></svg></span><div><small>Company</small><strong>Vega Robotics Pvt. Ltd.</strong></div></li>
+            <li><span class="icon-badge sm"><svg class="ico"><use href="#i-mail"/></svg></span><div><small>Email</small><strong class="placeholder">[ADD OFFICIAL COMPANY EMAIL]</strong></div></li>
+            <li><span class="icon-badge sm"><svg class="ico"><use href="#i-phone"/></svg></span><div><small>Phone</small><strong class="placeholder">[ADD COMPANY CONTACT NUMBER]</strong></div></li>
+            <li><span class="icon-badge sm"><svg class="ico"><use href="#i-pin"/></svg></span><div><small>Location</small><strong>Pune, Maharashtra, India.</strong></div></li>
+          </ul>
+          <!-- SOCIAL: replace href="#" with your official URLs (and remove data-placeholder). Duplicate an <a> for other networks. -->
+          <div class="socials" aria-label="Social links">
+            <a href="#" class="social" data-placeholder aria-label="LinkedIn (link not added yet)"><svg class="ico"><use href="#i-linkedin"/></svg></a>
+            <a href="#" class="social" data-placeholder aria-label="GitHub (link not added yet)"><svg class="ico"><use href="#i-github"/></svg></a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     11. FINAL CTA
+     ============================================================ -->
+<section class="cta" id="cta" aria-labelledby="cta-title">
+  <div class="cta-shapes" aria-hidden="true">
+    <span class="cta-cube float float-3"></span>
+    <span class="cta-ring float float-2"></span>
+    <span class="cta-orb float float-4"></span>
+    <span class="cta-orb o2 float float-5"></span>
+  </div>
+  <div class="container cta-inner reveal">
+    <h2 id="cta-title">Your Next Big Idea Deserves the Right Technology Team.</h2>
+    <p>Let's turn your business requirements into a powerful digital product. Connect with Vega Robotics and start building something meaningful.</p>
+    <a href="#contact" class="btn btn-light">Let's Start a Conversation <svg class="ico"><use href="#i-arrow"/></svg></a>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="footer">
+  <div class="container footer-grid">
+    <div class="foot-brand">
+      <a href="#home" class="brand brand-light" aria-label="Vega Robotics - home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M16 20l16 28 16-28" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="brand-name">VEGA ROBOTICS PVT. LTD.</span>
+      </a>
+      <p>Building Digital Solutions. Empowering Businesses.</p>
+      <div class="socials">
+        <a href="#" class="social" data-placeholder aria-label="LinkedIn (link not added yet)"><svg class="ico"><use href="#i-linkedin"/></svg></a>
+        <a href="#" class="social" data-placeholder aria-label="GitHub (link not added yet)"><svg class="ico"><use href="#i-github"/></svg></a>
+      </div>
+      <p class="placeholder small">[ADD OFFICIAL SOCIAL LINKS]</p>
+    </div>
+
+    <nav aria-label="Footer navigation">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <nav aria-label="Footer services">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Website Development</a></li>
+        <li><a href="#services">Mobile App Development</a></li>
+        <li><a href="#services">Full-Stack Development</a></li>
+        <li><a href="#services">Custom Software</a></li>
+        <li><a href="#services">AI/ML Development</a></li>
+      </ul>
+    </nav>
+
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li class="placeholder">[OFFICIAL EMAIL]</li>
+        <li>Pune, Maharashtra, India.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>&copy; 2026 Vega Robotics Pvt. Ltd. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<!-- ============================================================
+     PROJECT DETAILS MODAL
+     ============================================================ -->
+<dialog class="modal" id="project-modal" aria-labelledby="modal-heading">
+  <div class="modal-panel">
+    <button class="modal-close" type="button" aria-label="Close project details"><svg class="ico"><use href="#i-x"/></svg></button>
+    <div class="modal-content" id="modal-content"></div>
+    <div class="modal-foot">
+      <a href="#contact" class="btn btn-primary btn-sm" data-close-modal>Discuss a Similar Project</a>
+    </div>
+  </div>
+</dialog>
+
+<script src="js/script.js" defer></script>
+</body>
+</html>
